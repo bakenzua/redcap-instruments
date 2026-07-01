@@ -1,0 +1,153 @@
+Variable / Field Name,Form Name,Section Header,Field Type,Field Label,"Choices, Calculations, OR Slider Labels",Field Note,Text Validation Type OR Show Slider Number,Text Validation Min,Text Validation Max,Identifier?,Branching Logic (Show field only if...),Required Field?,Custom Alignment,Question Number (surveys only),Matrix Group Name,Matrix Ranking?,Field Annotation
+apii_temp,apache_ii,Vital Signs,text,Temperature - core (degrees),,,number,30,42,,,,,,,,
+apii_temp_cf,apache_ii,,radio,Celsius or Fahrenheit?,"1, Celsius | 2, Fahrenheit",,,,,,,,,,,,
+apii_temp_c,apache_ii,,calc,Degrees Celsius,"if([apii_temp_cf]=""2"", ([apii_temp] - 32) * (5/9), if([apii_temp_cf]=""1"", [apii_temp], """"))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_temp_score,apache_ii,,calc,Temperature Score,"if([apii_temp_c]<=29.9, 4,
+if([apii_temp_c]>=41, 4,
+if([apii_temp_c]>=39 and [apii_temp_c]<=40.9, 3,
+if([apii_temp_c]>=30 and [apii_temp_c]<=31.9, 3,
+if([apii_temp_c]>=32 and [apii_temp_c]<=33.9, 2,
+if([apii_temp_c]>=34 and [apii_temp_c]<=35.9, 1,
+if([apii_temp_c]>=38.5 and [apii_temp_c]<=38.9, 1, 0)))))))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_map,apache_ii,,text,Mean Arterial Pressure - mm Hg,,,integer,20,200,,,,,,,,
+apii_map_score,apache_ii,,calc,Mean Arterial Pressure Score,"if([apii_map]<=49, 4,
+if([apii_map]>=160, 4,
+if([apii_map]>=130 and [apii_map]<=159, 3,
+if([apii_map]>=50 and [apii_map]<=69, 2,
+if([apii_map]>=110 and [apii_map]<=129, 2, 0)))))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_hr,apache_ii,,text,Heart Rate (ventricular response),,,integer,10,250,,,,,,,,
+apii_hr_score,apache_ii,,calc,Heart Rate Score,"if([apii_hr]<=39, 4,
+if([apii_hr]>=180, 4,
+if([apii_hr]>=140 and [apii_hr]<=179, 3,
+if([apii_hr]>=40 and [apii_hr]<=54, 3,
+if([apii_hr]>=110 and [apii_hr]<=139, 2,
+if([apii_hr]>=55 and [apii_hr]<=69, 2, 0))))))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_resp,apache_ii,,text,Respiratory Rate (non-ventilated or ventilated),,,integer,0,80,,,,,,,,
+apii_resp_score,apache_ii,,calc,Respiratory Rate Score,"if([apii_resp]<=5, 4,
+if([apii_resp]>=50, 4,
+if([apii_resp]>=35 and [apii_resp]<=49, 3,
+if([apii_resp]>=6 and [apii_resp]<=9, 2,
+if([apii_resp]>=25 and [apii_resp]<=34, 1,
+if([apii_resp]>=10 and [apii_resp]<=11, 1, 0))))))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_oxy_subsection,apache_ii,,descriptive,"<div class=""rich-text-field-label""><h5>Oxygenation</h5> <p>Note that FiO2, PaO2, and PaCO2 should all be taken at the same time-point and represent the nadir oxygenation status in the first 24 hours of ICU admission.</p></div>",,,,,,,,,,,,,
+apii_fio2,apache_ii,,text,"Fractional Inspired O2 (FiO2, e.g. 0.21)",,,number_2dp,0.21,1,,,,,,,,
+apii_oxygen,apache_ii,,calc,Oxygenation: FIO2 level,"if([apii_fio2]>=0.5, 1, 2)",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_pao2_kpa,apache_ii,,text,PaO2 (kPa),,,number,0,100,,,,,,,,
+apii_paco2_kpa,apache_ii,,text,PCO2 (kPa),,,number,0,100,,,,,,,,
+apii_aado,apache_ii,,calc,A-aDO2 mm Hg,(([apii_fio2] * (101.3 - 6.3)) - ([apii_paco2_kpa] / 0.8)) - [apii_pao2_kpa],,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_aado_score,apache_ii,,calc,A-aDO2 Score,"if([apii_aado]>=500, 4,
+if([apii_aado]>=350 and [apii_aado]<=499, 3,
+if([apii_aado]>=200 and [apii_aado]<=349, 2, 0)))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_pao_score,apache_ii,,calc,PaO2 Score,"if([apii_pao2_kpa]< 7.3, 4,
+if([apii_pao2_kpa]>=7.3 and [apii_pao2_kpa]<=8.0, 3,
+if([apii_pao2_kpa]>=8.1 and [apii_pao2_kpa]<=9.3, 1, 0)))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_abg,apache_ii,Acid-Base Assessment,radio,"Arterial pH (preferred) or Serum HCO3 (venous mEq/l) (not preferred, but may use if no ABGs)","1, Arterial pH | 2, Serum HCO3 (venous mEq/l)",,,,,,,,,,,,
+apii_aph,apache_ii,,text,Arterial pH,,,number,6.5,8,,,,,,,,
+apii_aph_score,apache_ii,,calc,Arterial pH Score,"if([apii_aph]< 7.15, 4,
+if([apii_aph]>=7.7, 4,
+if([apii_aph]>=7.6 and [apii_aph]<=7.69, 3,
+if([apii_aph]>=7.15 and [apii_aph]<=7.24, 3,
+if([apii_aph]>=7.25 and [apii_aph]<=7.32, 2,
+if([apii_aph]>=7.5 and [apii_aph]<=7.59, 1, 0))))))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_shco3,apache_ii,,text,Serum HCO3 (venous mEq/l),,,number,0,60,,,,,,,,
+apii_shco3_score,apache_ii,,calc,Serum HCO3 Score,"if([apii_shco3]< 15, 4,
+if([apii_shco3]>=52, 4,
+if([apii_shco3]>=41 and [apii_shco3]<=51.9, 3,
+if([apii_shco3]>=15 and [apii_shco3]<=17.9, 3,
+if([apii_shco3]>=18 and [apii_shco3]<=21.9, 2,
+if([apii_shco3]>=32 and [apii_shco3]<=40.9, 1, 0))))))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_sodium,apache_ii,Serum Electrolytes and Renal Function,text,Serum Sodium (mEq/l),,,integer,100,180,,,,,,,,
+apii_sodium_score,apache_ii,,calc,Serum Sodium Score,"if([apii_sodium]<=110, 4,
+if([apii_sodium]>=180, 4,
+if([apii_sodium]>=160 and [apii_sodium]<=179, 3,
+if([apii_sodium]>=111 and [apii_sodium]<=119, 3,
+if([apii_sodium]>=155 and [apii_sodium]<=159, 2,
+if([apii_sodium]>=120 and [apii_sodium]<=129, 2,
+if([apii_sodium]>=150 and [apii_sodium]<=154, 1, 0)))))))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_potassium,apache_ii,,text,Serum Potassium (mEq/l),,,number,1,10,,,,,,,,
+apii_potassium_score,apache_ii,,calc,Serum Potassium Score,"if([apii_potassium]< 2.5, 4,
+if([apii_potassium]>=7, 4,
+if([apii_potassium]>=6 and [apii_potassium]<=6.9, 3,
+if([apii_potassium]>=2.5 and [apii_potassium]<=2.9, 2,
+if([apii_potassium]>=5.5 and [apii_potassium]<=5.9, 1,
+if([apii_potassium]>=3 and [apii_potassium]<=3.4, 1, 0))))))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_creatinine,apache_ii,,text,Serum Creatinine (µmol/L),,,number,10,1500,,,,,,,,
+apii_arf,apache_ii,,yesno,Acute Renal Failure,,,,,,,,,,,,,
+apii_creatinine_score,apache_ii,,calc,"Serum Creatinine Score
+(Point score is doubled for acute renal failure)","if([apii_arf]=1,
+  if([apii_creatinine]>=309.5, 8,
+  if([apii_creatinine]>=176.8 and [apii_creatinine]<=309.4, 6,
+  if([apii_creatinine]>=132.6 and [apii_creatinine]<=176.7, 4,
+  if([apii_creatinine]< 53.1, 4, 0)))),
+  if([apii_creatinine]>=309.5, 4,
+  if([apii_creatinine]>=176.8 and [apii_creatinine]<=309.4, 3,
+  if([apii_creatinine]>=132.6 and [apii_creatinine]<=176.7, 2,
+  if([apii_creatinine]< 53.1, 2, 0)))))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_hematocrit,apache_ii,Haematology,text,Hematocrit (%),,,number,10,70,,,,,,,,
+apii_hematocrit_score,apache_ii,,calc,Hematocrit Score,"if([apii_hematocrit]< 20, 4,
+if([apii_hematocrit]>=60, 4,
+if([apii_hematocrit]>=50 and [apii_hematocrit]<=59.9, 2,
+if([apii_hematocrit]>=20 and [apii_hematocrit]<=29.9, 2,
+if([apii_hematocrit]>=46 and [apii_hematocrit]<=49.9, 1, 0)))))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_wbc,apache_ii,,text,White Blood Count (x10^9/L),,,number,0,100,,,,,,,,
+apii_wbc_score,apache_ii,,calc,White Blood Count Score,"if([apii_wbc]< 1, 4,
+if([apii_wbc]>=40, 4,
+if([apii_wbc]>=20 and [apii_wbc]<=39.9, 2,
+if([apii_wbc]>=1 and [apii_wbc]<=2.9, 2,
+if([apii_wbc]>=15 and [apii_wbc]<=19.9, 1, 0)))))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_gcs_total,apache_ii,Neurological Assessment,text,Glasgow Coma Score (prior to sedation),,,integer,3,15,,,,,,,,
+apii_gc_score,apache_ii,,calc,GCS Score (15 minus actual GCS),15 - [apii_gcs_total],,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
+apii_tap_score,apache_ii,Score Calculation,calc,A. Total Acute Physiology Score (sum of 12 above points),"[apii_temp_score]+[apii_map_score]+[apii_hr_score]+[apii_resp_score]+(if([apii_oxygen]=1,[apii_aado_score],[apii_pao_score])) + (if([apii_abg]=1,[apii_aph_score],[apii_shco3_score])) +[apii_sodium_score]+[apii_potassium_score]+[apii_creatinine_score]+[apii_hematocrit_score]+[apii_wbc_score]+[apii_gc_score]",,,,,,,,,,,,
+apii_age_points,apache_ii,,calc,B. Age points (years),"if([age]<=44, 0,
+if([age]>=75, 6,
+if([age]>=65 and [age]<=74, 5,
+if([age]>=55 and [age]<=64, 3,
+if([age]>=45 and [age]<=54, 2, 0)))))",,,,,,,,,,,,
+apii_ch,apache_ii,,radio,"C. Chronic Health Points
+
+Does the patient have a history of severe organ system insufficiency or is immunocompromised as defined below?
+
+Definitions: organ insufficiency or immunocompromised state must have been evident prior to this hospital admission and conform to the following criteria:
+
+Liver: biopsy proven cirrhosis and documented portal hypertension; episodes of past upper GI bleeding attributed to portal hypertension; or prior episodes of hepatic failure, encephalopathy, or coma.
+
+Cardiovascular: New York Heart Association Class IV.
+
+Respiratory: Chronic restrictive, obstructive, or vascular disease resulting in severe exercise restriction (i.e., unable to climb stairs or perform household duties); or documented chronic hypoxia, hypercapnia, secondary polycythemia, severe pulmonary hypertension (>40 mmHg), or respirator dependency.
+
+Renal: receiving chronic dialysis.
+
+Immunocompromised: the patient has received therapy that suppresses resistance to infection (e.g., immunosuppression, chemotherapy, radiation, long term or recent high dose steroids, or has a disease that is sufficiently advanced to suppress resistance to infection, e.g., leukemia, lymphoma, AIDS).","1, Yes | 0, No",,,,,,,,,,,,
+apii_ch_points,apache_ii,,radio,"Choose the appropriate points:
+5 points for nonoperative or emergency postoperative patients
+2 points for elective postoperative patients","5, 5 points - nonoperative or emergency postoperative | 2, 2 points - elective postoperative",,,,,,[apii_ch]=1,,,,,,
+apii_total_score,apache_ii,,calc,Total APACHE II Score (A + B + C),"[apii_tap_score]+[apii_age_points]+(if([apii_ch]=0,0,[apii_ch_points]))",,,,,,,,,,,,
+apii_interpretation,apache_ii,,descriptive,"Interpretation of Score:
+
+  0 to  4    ~4% death rate     20 to 24   ~40% death rate
+  5 to  9    ~8% death rate     25 to 29   ~55% death rate
+ 10 to 14   ~15% death rate     30 to 34   ~75% death rate
+ 15 to 19   ~25% death rate     Over 34    ~85% death rate",,,,,,,,,,,,,
+apii_references,apache_ii,,descriptive,"<div class=""rich-text-field-label"">
+<h5>About the APACHE II Score</h5>
+<p>The Acute Physiology and Chronic Health Evaluation (APACHE) II score is a severity-of-disease classification system for adult patients admitted to intensive care units. It was first published by Knaus et al. in 1985 and remains one of the most widely used ICU mortality prediction tools.</p>
+<p><strong>Scoring rules:</strong></p>
+<ul>
+  <li>The score is calculated once, within the first 24 hours of ICU admission.</li>
+  <li>Use the <em>worst</em> value (highest points) for each physiological variable in that period.</li>
+  <li>Total score = Acute Physiology Score (APS) + Age Points + Chronic Health Points.</li>
+  <li>Scores range from 0 to 71; scores above 55 are rare.</li>
+</ul>
+<p><strong>References:</strong></p>
+<ul>
+  <li>Knaus WA, Draper EA, Wagner DP, Zimmerman JE. APACHE II: a severity of disease classification system. <em>Crit Care Med</em>. 1985;13(10):818-829. doi:10.1097/00003246-198510000-00009</li>
+  <li>APACHE II. Wikipedia. https://en.wikipedia.org/wiki/APACHE_II</li>
+  <li>APACHE II Score. MDCalc. https://www.mdcalc.com/calc/1868/apache-ii-score</li>
+</ul>
+<p><strong>Important notes:</strong></p>
+<ul>
+  <li>The predicted mortality associated with a given score depends on the patient's primary ICU admission diagnosis and whether the admission was surgical or medical.</li>
+  <li>This instrument has not been validated for use in patients under 16 years of age.</li>
+  <li>APACHE II is an admission score and should not be recalculated sequentially to track disease progression or response to treatment.</li>
+</ul>
+</div>",,,,,,,,,,,,,

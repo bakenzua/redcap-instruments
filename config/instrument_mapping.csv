@@ -1,5 +1,2 @@
 csv_filename,zip_filename,description
-apache_ii_severity_of_disease_classification_syste.csv,apache_ii_instrument.zip,APACHE II Severity Score
-demographics.csv,demographics_instrument.zip,Patient Demographics
-vitals.csv,vitals_instrument.zip,Vital Signs
-lab_results.csv,lab_results_instrument.zip,Laboratory Results
+apache_ii_instrument.csv,apache_ii_instrument.zip,APACHE II Severity Score
