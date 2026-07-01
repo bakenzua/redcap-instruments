@@ -1,0 +1,9 @@
+# Ignore generated ZIP files (optional - commit if you want versions)
+zips/*.zip
+
+# Ignore temporary files
+*.tmp
+*.swp
+.DS_Store
+*.pyc
+__pycache__/
