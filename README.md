@@ -79,3 +79,12 @@ Check the mapping is in sync with the instruments directory:
 | `./scripts/validate_instrument.py file.csv` | Validate a CSV |
 | `./scripts/validate_mapping.py` | Check mapping against files |
 | `./scripts/validate_mapping.py --fix --prune` | Sync mapping to files |
+
+## License
+
+Dual-licensed:
+
+- **REDCap instruments and documentation**: Creative Commons Attribution 4.0 International (CC BY 4.0).
+- **Python scripts and software**: MIT License.
+
+See [LICENSE](LICENSE) for the full terms of both licenses.

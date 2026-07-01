@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Licensed under the MIT License. See LICENSE file in the project root for full terms.
 """
 validate_instrument.py - Validate REDCap instrument CSV format
 """

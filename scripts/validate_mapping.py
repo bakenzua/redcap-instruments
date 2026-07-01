@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Licensed under the MIT License. See LICENSE file in the project root for full terms.
 """
 validate_mapping.py - Validate and update config/instrument_mapping.csv against instruments/ folder.
 

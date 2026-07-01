@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Licensed under the MIT License. See LICENSE file in the project root for full terms.
 """
 build_all_instruments.py - Build all REDCap instruments from the mapping file.
 """

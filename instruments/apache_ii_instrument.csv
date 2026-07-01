@@ -1,4 +1,21 @@
 Variable / Field Name,Form Name,Section Header,Field Type,Field Label,"Choices, Calculations, OR Slider Labels",Field Note,Text Validation Type OR Show Slider Number,Text Validation Min,Text Validation Max,Identifier?,Branching Logic (Show field only if...),Required Field?,Custom Alignment,Question Number (surveys only),Matrix Group Name,Matrix Ranking?,Field Annotation
+apii_references,apache_ii,,descriptive,"<div class=""rich-text-field-label"">
+<h5>About the APACHE II Score</h5>
+<p>The Acute Physiology and Chronic Health Evaluation (APACHE) II score is a severity-of-disease classification system for adult patients admitted to intensive care units. It was first published by Knaus et al. in 1985 and remains one of the most widely used ICU mortality prediction tools.</p>
+<p><strong>Scoring rules:</strong></p>
+<ul>
+  <li>The score is calculated once, within the first 24 hours of ICU admission.</li>
+  <li>Use the <em>worst</em> value (highest points) for each physiological variable in that period.</li>
+  <li>Total score = Acute Physiology Score (APS) + Age Points + Chronic Health Points.</li>
+  <li>Scores range from 0 to 71; scores above 55 are rare.</li>
+</ul>
+<p><strong>References:</strong></p>
+<ul>
+  <li>Knaus WA, Draper EA, Wagner DP, Zimmerman JE. APACHE II: a severity of disease classification system. <em>Crit Care Med</em>. 1985;13(10):818-829. doi:10.1097/00003246-198510000-00009</li>
+  <li>APACHE II. Wikipedia. https://en.wikipedia.org/wiki/APACHE_II</li>
+  <li>APACHE II Score. MDCalc. https://www.mdcalc.com/calc/1868/apache-ii-score</li>
+</ul>
+</div>",,,,,,,,,,,,,
 apii_temp,apache_ii,Vital Signs,text,Temperature - core (degrees),,,number,30,42,,,,,,,,
 apii_temp_cf,apache_ii,,radio,Celsius or Fahrenheit?,"1, Celsius | 2, Fahrenheit",,,,,,,,,,,,
 apii_temp_c,apache_ii,,calc,Degrees Celsius,"if([apii_temp_cf]=""2"", ([apii_temp] - 32) * (5/9), if([apii_temp_cf]=""1"", [apii_temp], """"))",,,,,,,,,,,, @HIDDEN @HIDDEN-FORM @HIDDEN-PDF
@@ -122,32 +139,3 @@ apii_ch_points,apache_ii,,radio,"Choose the appropriate points:
 5 points for nonoperative or emergency postoperative patients
 2 points for elective postoperative patients","5, 5 points - nonoperative or emergency postoperative | 2, 2 points - elective postoperative",,,,,,[apii_ch]=1,,,,,,
 apii_total_score,apache_ii,,calc,Total APACHE II Score (A + B + C),"[apii_tap_score]+[apii_age_points]+(if([apii_ch]=0,0,[apii_ch_points]))",,,,,,,,,,,,
-apii_interpretation,apache_ii,,descriptive,"Interpretation of Score:
-
-  0 to  4    ~4% death rate     20 to 24   ~40% death rate
-  5 to  9    ~8% death rate     25 to 29   ~55% death rate
- 10 to 14   ~15% death rate     30 to 34   ~75% death rate
- 15 to 19   ~25% death rate     Over 34    ~85% death rate",,,,,,,,,,,,,
-apii_references,apache_ii,,descriptive,"<div class=""rich-text-field-label"">
-<h5>About the APACHE II Score</h5>
-<p>The Acute Physiology and Chronic Health Evaluation (APACHE) II score is a severity-of-disease classification system for adult patients admitted to intensive care units. It was first published by Knaus et al. in 1985 and remains one of the most widely used ICU mortality prediction tools.</p>
-<p><strong>Scoring rules:</strong></p>
-<ul>
-  <li>The score is calculated once, within the first 24 hours of ICU admission.</li>
-  <li>Use the <em>worst</em> value (highest points) for each physiological variable in that period.</li>
-  <li>Total score = Acute Physiology Score (APS) + Age Points + Chronic Health Points.</li>
-  <li>Scores range from 0 to 71; scores above 55 are rare.</li>
-</ul>
-<p><strong>References:</strong></p>
-<ul>
-  <li>Knaus WA, Draper EA, Wagner DP, Zimmerman JE. APACHE II: a severity of disease classification system. <em>Crit Care Med</em>. 1985;13(10):818-829. doi:10.1097/00003246-198510000-00009</li>
-  <li>APACHE II. Wikipedia. https://en.wikipedia.org/wiki/APACHE_II</li>
-  <li>APACHE II Score. MDCalc. https://www.mdcalc.com/calc/1868/apache-ii-score</li>
-</ul>
-<p><strong>Important notes:</strong></p>
-<ul>
-  <li>The predicted mortality associated with a given score depends on the patient's primary ICU admission diagnosis and whether the admission was surgical or medical.</li>
-  <li>This instrument has not been validated for use in patients under 16 years of age.</li>
-  <li>APACHE II is an admission score and should not be recalculated sequentially to track disease progression or response to treatment.</li>
-</ul>
-</div>",,,,,,,,,,,,,
